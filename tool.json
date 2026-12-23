@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "screencredits",
+  "title": "Screen Credits",
+  "description": "Look up Canadian shows and films, see the companies credited in federal certification lists and find other titles under the same name.",
+  "category": "media",
+  "tags": [
+    "Canadian TV",
+    "film",
+    "screen credits",
+    "CAVCO",
+    "CPTC",
+    "production companies",
+    "television",
+    "cinema"
+  ],
+  "icon": "film",
+  "url": "/screencredits/",
+  "source": "https://github.com/jsdyer/screencredits",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Canadian Heritage lists certified productions in two files covering 1995–2010 and since 2010. The newer list is dated July 13, 2026."
   }
 }

@@ -1,40 +1,150 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+import {
+  $,
+  el,
+  link,
+  action,
+  options,
+  params,
+  route,
+  start,
+  share,
+  count,
+} from './ui.mjs';
+import { index, find } from './model.mjs';
+start((data, cfg) => {
+  const rows = index(data.rows),
+    p = params(),
+    q = $('q'),
+    list = $('list'),
+    field = $('field');
+  const step = cfg.pageSize;
+  options(list, [
+    ['', 'Both lists'],
+    ...data.sources.map((x, i) => [i, x.period]),
+  ]);
+  q.value = p.get('q') ?? cfg.searches[0];
+  if (['title', 'company'].includes(p.get('in'))) field.value = p.get('in');
+  if (data.sources[p.get('list')]) list.value = p.get('list');
+  let company = p.get('company') || '',
+    page = Number.parseInt(p.get('page'), 10) || 1,
+    prior = +p.get('from') || 1;
+  function result(r) {
+    const article = el('article'),
+      info = el('div'),
+      details = el('details'),
+      source = data.sources[r.file];
+    details.append(
+      el('summary', '', r.title),
+      el('small', '', 'Canadian Heritage · Part A certification'),
+      link(source.url, 'Open ' + source.period + ' CSV'),
+    );
+    info.append(
+      details,
+      el('small', '', source.period + ' · CSV row ' + count(r.num)),
+    );
+    const names = el('div');
+    for (const c of r.companies) {
+      if (company && c.toLowerCase() === company.toLowerCase()) {
+        names.append(el('b', '', c));
+        continue;
+      }
+      const b = action(c + ' ↗', () => {
+        if (!company) prior = page;
+        company = c;
+        page = 1;
+        draw(true);
+      });
+      b.setAttribute('aria-label', 'See other rows naming ' + c);
+      names.append(b);
     }
-  });
-}
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+    const arrow = el('i', '', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    article.append(info, arrow, names);
+    return article;
+  }
+  function draw(focus = false) {
+    const all = find(rows, {
+      q: q.value,
+      field: field.value,
+      list: list.value,
+      company,
+    });
+    const pages = Math.max(1, Math.ceil(all.length / step));
+    page = Math.max(1, Math.min(pages, page));
+    $('context').hidden = !company;
+    $('company').textContent = 'Both lists · ' + company;
+    $('summary').textContent =
+      count(all.length) +
+      (company
+        ? all.length === 1
+          ? ' row naming this company'
+          : ' rows naming this company'
+        : all.length === 1
+          ? ' matching entry'
+          : ' matching entries');
+    $('roll').replaceChildren(
+      ...all.slice((page - 1) * step, page * step).map(result),
+    );
+    if (!all.length)
+      $('roll').append(
+        el(
+          'p',
+          'bad',
+          'No match. Try fewer words or clear the search to see both lists.',
+        ),
+      );
+    $('pages').hidden = pages === 1;
+    $('number').textContent = 'Page ' + count(page) + ' of ' + count(pages);
+    $('next').disabled = page >= pages;
+    $('prev').disabled = page === 1;
+    for (const chip of $('samples').children)
+      chip.setAttribute(
+        'aria-pressed',
+        !company && q.value === chip.textContent,
+      );
+    route({
+      q: q.value,
+      in: field.value,
+      list: list.value,
+      page,
+      ...(company ? { company, from: prior } : {}),
+    });
+    if (focus) {
+      $('summary').tabIndex = -1;
+      $('summary').focus({ preventScroll: true });
+      $('summary').scrollIntoView({ block: 'start' });
+    }
+  }
+  function search() {
+    page = 1;
+    company = '';
+    draw();
+  }
+  function preset(t) {
+    q.value = t;
+    field.value = 'both';
+    list.value = '';
+    search();
+  }
+  for (const t of cfg.searches) $('samples').append(action(t, () => preset(t)));
+  $('back').onclick = () => {
+    company = '';
+    page = prior;
+    draw(true);
+  };
+  $('reset').onclick = () => {
+    preset('');
+    q.focus();
+  };
+  $('next').onclick = () => {
+    page++;
+    draw(true);
+  };
+  $('prev').onclick = () => {
+    page--;
+    draw(true);
+  };
+  q.oninput = field.onchange = list.onchange = search;
+  share($('copy'));
+  draw();
+});

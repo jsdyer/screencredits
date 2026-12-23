@@ -1,40 +1,43 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="screencredits">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Find Canadian TV and film production companies · CoolCode</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to tool</a>
+<header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#ffbf67"/><circle cx="24" cy="24" r="18" fill="#481834"/><path d="m20 15 14 9-14 9z" fill="#fff1c8"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
+<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Film &amp; television</div><h1>{{TITLE}}</h1><p class="intro">Who’s behind your favourite show? Find a title, then follow the company name to its other productions.</p>{{COMMITMENTS}}</div><svg class="projector" viewBox="0 0 370 216" aria-hidden="true">
+<defs><linearGradient id="beam"><stop stop-color="#ffce6c" stop-opacity="0"/><stop offset="1" stop-color="#ffce6c" stop-opacity=".9"/></linearGradient></defs>
+<path d="M0 28 184 111v36L0 202Z" fill="url(#beam)"/>
+<g fill="#ffe995"><path d="m100 88 5 13 14 5-14 5-5 14-5-14-14-5 14-5ZM47 119l3 8 9 3-9 3-3 9-3-9-9-3 9-3Zm97 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+<g stroke="#190e25" stroke-width="5" stroke-linejoin="round"><path d="m239 207 27-45 32 45h-12l-20-27-16 27Z" fill="#d38065"/>
+<rect x="212" y="70" width="124" height="105" rx="14" fill="#d45446"/><rect x="203" y="64" width="123" height="100" rx="14" fill="#ff866a"/>
+<path d="M177 103 205 114v27l-28 11z" fill="#ffc771"/><rect x="168" y="101" width="12" height="52" rx="4" fill="#fff1b9"/>
+<rect x="222" y="104" width="86" height="41" rx="7" fill="#702451"/><path d="M270 118h24m-24 12h24" stroke="#f78a75"/><circle cx="242" cy="124" r="10" fill="#ffd67a"/>
+<g transform="translate(220 49)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g><g transform="translate(310 52)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g></g><path d="M193 209h156" stroke="#eb8f73" stroke-width="4" stroke-linecap="round"/></svg></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden><div class="marquee"><div class="searchbox"><label>Title or production company<input type="search" id="q" placeholder="Try a series, movie or company" maxlength="500" autocomplete="off"></label>
+<label>Look in<select id="field"><option value="both">Both fields</option><option value="title">Titles only</option><option value="company">Companies only</option></select></label>
+<label>Certification list<select id="list"></select></label></div><div class="chips" id="samples"></div></div>
+<div class="row status"><h2 id="summary" aria-live="polite"></h2><div class="flow"><button class="btn" id="reset">Clear search</button><button id="copy" class="btn primary">Copy link</button></div></div>
+<div id="context" class="row" hidden><span id="company"></span><button id="back" class="btn">← Back to results</button></div>
+<p class="note" id="limits">One row per published entry. Open a title for its source, or select a company to see all its exact matches.</p>
+<div id="roll"></div><div class="row" id="pages"><button class="btn" id="prev">← Previous</button><span id="number"></span><button class="btn" id="next">Next →</button></div>
+<p class="notice">A Part A certificate names the taxpayer receiving it. The lists don’t show credit amounts or guarantee that every episode qualified.</p></div>
+<!-- common-use-links -->
+<details id="method"><summary>Sources &amp; method</summary><h2>From the credit roll to the source</h2><p>Canadian Heritage publishes two <a href="https://open.canada.ca/data/en/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0">Canadian Film or Video Production Tax Credit lists</a>. The 1995–2010 file contains 12,237 entries. The list since 2010, updated July 13, 2026, contains 21,715. These periods overlap. Multiple entries may refer to a title, season or special. No release year is inferred.</p>
+<p>For example, Schitt’s Creek (I) lists Not A Real Company Productions Inc. at CSV record 16,568 of the newer list. The record numbers count the header and any introductory rows. <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/0157aebd-f515-4d13-a745-62c2322eaccf/download/certified-productions-1995-2010.csv">1995–2010 CSV</a> · <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/32d4e561-fd31-408e-baad-7b801a51e2fa/download/list-of-certified-productions-2026-07-13.csv">Since 2010 CSV</a>.</p>
+<p>The source describes Part A certificates. Company names identify the listed recipients, without establishing ownership, production budget or location. Heritage periodically replaces the newer list and may remove revoked entries. This is a dated snapshot. A missing result does not determine eligibility.</p>
+<p>Search ignores case, accent marks, punctuation and extra spacing. Each word must match. Company links match the printed name, ignoring only case and repeated spaces. Similar spellings or corporate names may describe different entities.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p></details>
+</main>
+<footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time></span></div>
+<p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
+<nav><a href="https://coolcode.ca/screenplaces/">Screen Places</a><a href="https://coolcode.ca/channelbooks/">Channel Books</a> <a href="{{SOURCE_URL}}">Source code</a> {{ISSUE_LINK}}</nav></footer>
+</body></html>
