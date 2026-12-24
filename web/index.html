@@ -15,7 +15,7 @@
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to tool</a>
 <header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#ffbf67"/><circle cx="24" cy="24" r="18" fill="#481834"/><path d="m20 15 14 9-14 9z" fill="#fff1c8"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
-<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Film &amp; television</div><h1>{{TITLE}}</h1><p class="intro">Who’s behind your favourite show? Find a title, then follow the company name to its other productions.</p>{{COMMITMENTS}}</div><svg class="projector" viewBox="0 0 370 216" aria-hidden="true">
+<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Film &amp; television</div><h1>{{TITLE}}</h1><p class="intro">Which shows list the same company in Canada’s film and TV tax credit records?</p>{{COMMITMENTS}}</div><svg class="projector" viewBox="0 0 370 216" aria-hidden="true">
 <defs><linearGradient id="beam"><stop stop-color="#ffce6c" stop-opacity="0"/><stop offset="1" stop-color="#ffce6c" stop-opacity=".9"/></linearGradient></defs>
 <path d="M0 28 184 111v36L0 202Z" fill="url(#beam)"/>
 <g fill="#ffe995"><path d="m100 88 5 13 14 5-14 5-5 14-5-14-14-5 14-5ZM47 119l3 8 9 3-9 3-3 9-3-9-9-3 9-3Zm97 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
@@ -23,19 +23,49 @@
 <rect x="212" y="70" width="124" height="105" rx="14" fill="#d45446"/><rect x="203" y="64" width="123" height="100" rx="14" fill="#ff866a"/>
 <path d="M177 103 205 114v27l-28 11z" fill="#ffc771"/><rect x="168" y="101" width="12" height="52" rx="4" fill="#fff1b9"/>
 <rect x="222" y="104" width="86" height="41" rx="7" fill="#702451"/><path d="M270 118h24m-24 12h24" stroke="#f78a75"/><circle cx="242" cy="124" r="10" fill="#ffd67a"/>
-<g transform="translate(220 49)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g><g transform="translate(310 52)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g></g><path d="M193 209h156" stroke="#eb8f73" stroke-width="4" stroke-linecap="round"/></svg></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden><div class="marquee"><div class="searchbox"><label>Title or production company<input type="search" id="q" placeholder="Try a series, movie or company" maxlength="500" autocomplete="off"></label>
-<label>Look in<select id="field"><option value="both">Both fields</option><option value="title">Titles only</option><option value="company">Companies only</option></select></label>
-<label>Certification list<select id="list"></select></label></div><div class="chips" id="samples"></div></div>
-<div class="row status"><h2 id="summary" aria-live="polite"></h2><div class="flow"><button class="btn" id="reset">Clear search</button><button id="copy" class="btn primary">Copy link</button></div></div>
-<div id="context" class="row" hidden><span id="company"></span><button id="back" class="btn">← Back to results</button></div>
-<p class="note" id="limits">One row per published entry. Open a title for its source, or select a company to see all its exact matches.</p>
-<div id="roll"></div><div class="row" id="pages"><button class="btn" id="prev">← Previous</button><span id="number"></span><button class="btn" id="next">Next →</button></div>
-<p class="notice">A Part A certificate names the taxpayer receiving it. The lists don’t show credit amounts or guarantee that every episode qualified.</p></div>
+<g transform="translate(220 49)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g><g transform="translate(310 52)"><circle r="44" fill="#e39367"/><circle cx="-4" cy="-4" r="42" fill="#ffdf91"/><g fill="#52213f" stroke="none" transform="translate(-4 -4)"><circle r="5"/><circle cy="-24" r="10" transform="rotate(0)"/><circle cy="-24" r="10" transform="rotate(72)"/><circle cy="-24" r="10" transform="rotate(144)"/><circle cy="-24" r="10" transform="rotate(216)"/><circle cy="-24" r="10" transform="rotate(288)"/></g></g></g><path d="M193 209h156" stroke="#eb8f73" stroke-width="4" stroke-linecap="round"/></svg></div></header><main class="wrap" id="main" tabindex="-1"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden>
+<div class="modes" role="group" aria-label="Choose an activity">
+  <button id="browse" aria-controls="lookup" aria-pressed="true">Search records</button>
+  <button id="play" aria-controls="quiz" aria-pressed="false"><span aria-hidden="true"></span> <span id="play-label">Play the quiz</span></button>
+</div>
+<section id="quiz" aria-label="Double Feature quiz" hidden></section>
+<section id="lookup" aria-label="Search Canadian Heritage certification lists">
+  <div class="marquee" id="controls">
+    <form class="searchbox" id="search" role="search">
+      <div class="query">
+        <div class="query-head"><label for="q">Title or company</label>
+          <button id="toggle" type="button" aria-controls="filters" aria-expanded="false">Filters +</button>
+        </div>
+        <input type="search" id="q" placeholder="Try a title or company" maxlength="500" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="Go to results">Go ↓</button>
+      </div>
+      <div id="filters">
+      <label>Look in<select id="field"><option value="both">Both fields</option><option value="title">Titles only</option><option value="company">Companies only</option></select></label>
+      <label>Certification list<select id="list"></select></label>
+      </div>
+    </form>
+    <div class="chips" id="samples"></div>
+  </div>
+  <div id="context" class="row" hidden><span id="company" tabindex="-1"></span><button id="back" class="btn">← Back to results</button></div>
+  <div id="breakdown" hidden>
+    <p class="note">Narrow by certification list. The files overlap in 2010.</p>
+    <div id="periods" role="group" aria-label="Company entries by certification list"></div>
+  </div>
+  <div class="row status">
+    <h2 id="summary" aria-live="polite" tabindex="-1"></h2>
+    <div class="flow"><button class="btn" id="reset">Clear<span class="wide"> search</span></button><button id="copy" class="btn primary">Copy link</button></div>
+  </div>
+  <p class="note" id="limits"></p>
+  <div id="roll"></div>
+  <div class="row" id="pages"><button class="btn" id="prev">← Previous</button><span id="number"></span><button class="btn" id="next">Next →</button></div>
+</section>
+<p class="notice">Each Canadian Heritage entry names the recipient of a Part A certificate. Several rows may refer to the same show. The lists don’t show credit amounts or guarantee that every episode qualified.</p>
+</div>
 <!-- common-use-links -->
 <details id="method"><summary>Sources &amp; method</summary><h2>From the credit roll to the source</h2><p>Canadian Heritage publishes two <a href="https://open.canada.ca/data/en/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0">Canadian Film or Video Production Tax Credit lists</a>. The 1995–2010 file contains 12,237 entries. The list since 2010, updated July 13, 2026, contains 21,715. These periods overlap. Multiple entries may refer to a title, season or special. No release year is inferred.</p>
 <p>For example, Schitt’s Creek (I) lists Not A Real Company Productions Inc. at CSV record 16,568 of the newer list. The record numbers count the header and any introductory rows. <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/0157aebd-f515-4d13-a745-62c2322eaccf/download/certified-productions-1995-2010.csv">1995–2010 CSV</a> · <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/32d4e561-fd31-408e-baad-7b801a51e2fa/download/list-of-certified-productions-2026-07-13.csv">Since 2010 CSV</a>.</p>
 <p>The source describes Part A certificates. Company names identify the listed recipients, without establishing ownership, production budget or location. Heritage periodically replaces the newer list and may remove revoked entries. This is a dated snapshot. A missing result does not determine eligibility.</p>
-<p>Search ignores case, accent marks, punctuation and extra spacing. Each word must match. Company links match the printed name, ignoring only case and repeated spaces. Similar spellings or corporate names may describe different entities.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p></details>
+<p>Search ignores case, accent marks, punctuation and extra spacing. Each word must match. Company links match the printed name, ignoring only case and repeated spaces. The count beside each company covers both lists, even when searching just one. Each CSV row counts once for that name. If a name appears in both files, each bar shows its share of the combined rows. Select a list to inspect just those entries. Similar spellings or corporate names may describe different entities.</p><p>Double Feature asks which of three entries shares a company name with the title shown. A correct answer earns one point. The quiz uses the same exact name rule as the search links, so even a missing period matters. Your score lasts until you restart or leave this page. A shared question opens a fresh game.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p></details>
 </main>
 <footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time></span></div>
 <p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>

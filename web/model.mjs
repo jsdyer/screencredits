@@ -6,14 +6,18 @@ export const norm = (s) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 export const index = (rows) =>
-  rows.map(([file, num, title, companies]) => ({
-    file,
-    num,
-    title,
-    companies,
-    t: norm(title),
-    c: norm(companies.join(' ')),
-  }));
+  rows.map(([file, num, title, companies]) => {
+    const t = norm(title);
+    return {
+      file,
+      num,
+      title,
+      companies,
+      t,
+      sortKey: sequence(t),
+      c: norm(companies.join(' ')),
+    };
+  });
 // Sort roman season endings without changing the actual source label.
 const seasons =
   'i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx'.split(
@@ -51,7 +55,72 @@ export function find(
     out.sort(
       (a, b) =>
         Number(b.t.startsWith(text)) - Number(a.t.startsWith(text)) ||
-        sequence(a.t).localeCompare(sequence(b.t), 'en'),
+        a.sortKey.localeCompare(b.sortKey, 'en'),
     );
   return out;
+}
+
+// Build one lookup across the two files. A repeated name within a CSV row
+// still counts once, while separate source rows always stay separate.
+export function byCompany(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    for (const key of new Set(row.companies.map(exact))) {
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    }
+  }
+  return groups;
+}
+
+// Resolve the curated titles against the snapshot. A missing/ambiguous title
+// or multiple possible matches must never turn into a question with a guess
+// for an answer. The data test requires every configured question to resolve.
+export function questions(rows, selections) {
+  const chosen = new Map();
+  for (const { title, choices } of selections)
+    for (const name of [title, ...choices]) chosen.set(exact(name), []);
+  for (const row of rows) chosen.get(exact(row.title))?.push(row);
+
+  const rounds = [];
+  for (const { id, title, choices } of selections) {
+    const titles = [title, ...choices].map(exact);
+    if (
+      new Set(titles).size !== titles.length ||
+      choices.length < 2 ||
+      titles.some((key) => chosen.get(key).length !== 1)
+    )
+      continue;
+    const [clue, ...options] = titles.map((key) => chosen.get(key)[0]);
+    const matches = options.filter((row) => sharedNames(clue, row).length > 0);
+    if (matches.length === 1)
+      rounds.push({ id, clue, options, answer: matches[0] });
+  }
+  return rounds;
+}
+
+export function sharedNames(a, b) {
+  const keys = new Set(b.companies.map(exact));
+  return a.companies.filter((name) => keys.has(exact(name)));
+}
+
+// Prefer a different first word when offering a second title, so another
+// season doesn't crowd out a discovery. This only chooses a preview.
+export function previewTitle(row, matches) {
+  const first = row.t.split(' ')[0];
+  return (
+    matches.find((other) => other.t.split(' ')[0] !== first) ||
+    matches.find((other) => other.t !== row.t)
+  )?.title;
+}
+
+// Keep source rows separate even where the publishers' periods overlap.
+export function byFile(matches, sources) {
+  return sources
+    .map(({ period }, file) => ({
+      period,
+      file: String(file),
+      rows: matches.filter((row) => row.file === file),
+    }))
+    .filter((group) => group.rows.length);
 }

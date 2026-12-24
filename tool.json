@@ -1,7 +1,7 @@
 {
   "id": "screencredits",
   "title": "Screen Credits",
-  "description": "Look up Canadian shows and films, see the companies credited in federal certification lists and find other titles under the same name.",
+  "description": "Which Canadian shows list the same company? Play a six-question quiz or follow company names through federal film and TV tax credit records.",
   "category": "media",
   "tags": [
     "Canadian TV",
@@ -11,7 +11,9 @@
     "CPTC",
     "production companies",
     "television",
-    "cinema"
+    "cinema",
+    "Canadian TV quiz",
+    "Double Feature"
   ],
   "icon": "film",
   "url": "/screencredits/",

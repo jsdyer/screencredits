@@ -7,5 +7,61 @@
     "Murdoch Mysteries",
     "Letterkenny"
   ],
-  "pageSize": 10
+  "pageSize": 10,
+  "quiz": [
+    {
+      "id": "degrassi",
+      "title": "Degrassi: The Next Generation (I)",
+      "choices": [
+        "Corner Gas (I)",
+        "Instant Star (I)",
+        "Trailer Park Boys (I)"
+      ]
+    },
+    {
+      "id": "tugboat",
+      "title": "Theodore Tugboat (IV)",
+      "choices": [
+        "Life on the Internet (I)",
+        "Poko (I)",
+        "Beachcombers True Stories"
+      ]
+    },
+    {
+      "id": "haunted-road",
+      "title": "Canada's Haunted Road",
+      "choices": [
+        "King of the Arctic",
+        "Mystery Hunters (I)",
+        "Canadian Death Race"
+      ]
+    },
+    {
+      "id": "babar",
+      "title": "Babar (VI)",
+      "choices": [
+        "Caillou (IV)",
+        "6teen (I)",
+        "Mona the Vampire (I)"
+      ]
+    },
+    {
+      "id": "red-green",
+      "title": "The Red Green Story",
+      "choices": [
+        "New Red Green Show, The (V)",
+        "Mr. Happy (I)",
+        "Sons of Butcher (I)"
+      ]
+    },
+    {
+      "id": "arthur",
+      "title": "Arthur L'aventurier à la découverte des Rocheuses",
+      "choices": [
+        "Les Trésors d'Arthur l'Aventurier (I)",
+        "Arthur L'aventurier les trésors du Maroc",
+        "Les Africanimaux d'Arthur l'Aventurier (I)"
+      ]
+    }
+  ]
 }
