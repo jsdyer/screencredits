@@ -10,6 +10,7 @@ import {
   index,
   norm,
   byCompany,
+  creditMatches,
   byFile,
   sharedNames,
   exact,
@@ -127,4 +128,21 @@ test('company bar counts use the two complete source groups, preserving row orde
     byFile(extra, [...data.sources, { period: 'Another' }])[0].file,
     '2',
   );
+});
+
+test('CMF comparisons distinguish each exact field and preserve repeated records', () => {
+  const sample = [
+    [0, 3, 'Another show', ['Studio Inc.', 'Studio Inc.']],
+    [0, 4, 'Project A', ['Studio Inc']],
+    [1, 2, 'Project A', ['Another', 'Studio Inc.']],
+    [0, 6, 'Project A', ['Studio Inc.']],
+    [1, 9, 'Project A (I)', ['Studio Inc']],
+  ];
+  const results = creditMatches(sample, {title:' Project   A ', applicant:'studio inc.'});
+  assert.deepEqual(results.map(r => [r.num, r.sameTitle, r.sameApplicant]), [
+    [2, true, true], [6, true, true], [4, true, false], [3, false, true],
+  ]);
+  assert.deepEqual(creditMatches(sample, {}), []);
+  assert.equal(creditMatches(sample, {title:'Project A'}).length, 3);
+  assert.equal(creditMatches(data.rows, {applicant:'Epitome Pictures Inc.'}).length, 27);
 });

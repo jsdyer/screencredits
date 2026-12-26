@@ -1,0 +1,23 @@
+{
+  "id": "unreleased",
+  "title": "The Unreleased Worlds Index",
+  "description": "Trace games, films and digital projects through Canada Media Fund exports. Try fictional rows or save selected columns to reopen in this browser.",
+  "category": "media",
+  "tags": [
+    "cmf",
+    "XLSX",
+    "film funding",
+    "Canada Media Fund",
+    "projects",
+    "games"
+  ],
+  "icon": "gamepad-2",
+  "url": "/screencredits/unreleased/",
+  "source": "https://github.com/jsdyer/screencredits/tree/main/merged/unreleased",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Open a CMF export on your device. Saving a local copy is optional. The practice projects are fictional."
+  }
+}

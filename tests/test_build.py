@@ -15,6 +15,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copytree(ROOT / "merged/unreleased/web", self.root / "merged/unreleased/web")
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -34,6 +35,22 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_importer_is_nested_without_sheets_or_duplicate_counters(self):
+        source = self.root / "merged/unreleased/web"
+        (source / "private.csv").write_text("local columns")
+        build(self.root)
+        importer = self.root / "dist/unreleased"
+        page = (importer / "index.html").read_text()
+        self.assertEqual(page.count("/assets/tool-metrics.js"), 1)
+        self.assertIn('data-tool-id="unreleased"', page)
+        self.assertIn('href="https://coolcode.ca/screencredits/unreleased/"', page)
+        self.assertFalse((importer / "private.csv").exists())
+        self.assertEqual((source / "saved.mjs").read_bytes(), (importer / "saved.mjs").read_bytes())
+        (source / "app.mjs").unlink()
+        with self.assertRaisesRegex(ValueError, "unsafe importer source"):
+            build(self.root)
+        self.assertTrue((importer / "app.mjs").is_file())
 
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [

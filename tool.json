@@ -1,7 +1,7 @@
 {
   "id": "screencredits",
   "title": "Screen Credits",
-  "description": "Which Canadian shows list the same company? Play a six-question quiz or follow company names through federal film and TV tax credit records.",
+  "description": "Find Canadian film and TV production companies, play Double Feature or compare a Canada Media Fund export with federal tax credit records.",
   "category": "media",
   "tags": [
     "Canadian TV",
@@ -13,7 +13,14 @@
     "television",
     "cinema",
     "Canadian TV quiz",
-    "Double Feature"
+    "Double Feature",
+    "Canada Media Fund",
+    "CMF",
+    "funded projects",
+    "games",
+    "interactive media",
+    "XLSX",
+    "Unreleased Worlds"
   ],
   "icon": "film",
   "url": "/screencredits/",
@@ -21,7 +28,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "snapshot",
-    "detail": "Canadian Heritage lists certified productions in two files covering 1995–2010 and since 2010. The newer list is dated July 13, 2026."
+    "mode": "mixed",
+    "detail": "Canadian Heritage certification lists cover 1995–2010 and since 2010. The newer list is dated July 13, 2026. Optional CMF exports stay on your device."
   }
 }

@@ -1,0 +1,6 @@
+/dist/
+*.csv
+*.xlsx
+__pycache__/
+*.xls
+*.tsv

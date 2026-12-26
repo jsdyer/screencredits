@@ -27,6 +27,7 @@
 <div class="modes" role="group" aria-label="Choose an activity">
   <button id="browse" aria-controls="lookup" aria-pressed="true">Search records</button>
   <button id="play" aria-controls="quiz" aria-pressed="false"><span aria-hidden="true"></span> <span id="play-label">Play the quiz</span></button>
+  <a class="import-link" href="./unreleased/">Import a CMF export →</a>
 </div>
 <section id="quiz" aria-label="Double Feature quiz" hidden></section>
 <section id="lookup" aria-label="Search Canadian Heritage certification lists">
@@ -61,6 +62,13 @@
 </section>
 <p class="notice">Each Canadian Heritage entry names the recipient of a Part A certificate. Several rows may refer to the same show. The lists don’t show credit amounts or guarantee that every episode qualified.</p>
 </div>
+<aside class="cmf-entry" aria-labelledby="cmf-title">
+  <div>
+    <h2 id="cmf-title">Follow a project from funding to production</h2>
+    <p>Open a Canada Media Fund export to explore games, films and interactive projects. Compare a title and applicant with these credit lists on this device. Funding and certification are separate records. Neither confirms a release.</p>
+  </div>
+  <div class="cmf-actions"><a class="btn primary" href="./unreleased/">Open a local file</a><a href="./unreleased/#example">Try a fictional game</a></div>
+</aside>
 <!-- common-use-links -->
 <details id="method"><summary>Sources &amp; method</summary><h2>From the credit roll to the source</h2><p>Canadian Heritage publishes two <a href="https://open.canada.ca/data/en/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0">Canadian Film or Video Production Tax Credit lists</a>. The 1995–2010 file contains 12,237 entries. The list since 2010, updated July 13, 2026, contains 21,715. These periods overlap. Multiple entries may refer to a title, season or special. No release year is inferred.</p>
 <p>For example, Schitt’s Creek (I) lists Not A Real Company Productions Inc. at CSV record 16,568 of the newer list. The record numbers count the header and any introductory rows. <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/0157aebd-f515-4d13-a745-62c2322eaccf/download/certified-productions-1995-2010.csv">1995–2010 CSV</a> · <a href="https://open.canada.ca/data/dataset/43a63c4f-b08e-4c53-99bb-20b90b83c6c0/resource/32d4e561-fd31-408e-baad-7b801a51e2fa/download/list-of-certified-productions-2026-07-13.csv">Since 2010 CSV</a>.</p>

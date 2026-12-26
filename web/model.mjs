@@ -124,3 +124,21 @@ export function byFile(matches, sources) {
     }))
     .filter((group) => group.rows.length);
 }
+
+// A CMF export has no certificate identifier. Keep the two name checks
+// separate and retain every source row, including overlapping list years.
+export function creditMatches(rows, { title = '', applicant = '' }) {
+  const name = exact(title);
+  const company = exact(applicant);
+  const both = [], titles = [], companies = [];
+  for (const [file, num, printedTitle, recipients] of rows) {
+    const sameTitle = Boolean(name) && exact(printedTitle) === name;
+    const sameApplicant = Boolean(company) && recipients.some((s) => exact(s) === company);
+    if (!sameTitle && !sameApplicant) continue;
+    const match = { file, num, printedTitle, recipients, sameTitle, sameApplicant };
+    if (sameTitle && sameApplicant) both.push(match);
+    else if (sameTitle) titles.push(match);
+    else companies.push(match);
+  }
+  return [...both, ...titles, ...companies];
+}

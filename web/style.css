@@ -1055,3 +1055,36 @@ article i {
     break-inside: avoid;
   }
 }
+
+.import-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffda9a;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+  padding: .62em 1.1em;
+  border-left: 1px solid var(--line);
+}
+.import-link:hover { text-decoration: underline; }
+.cmf-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  padding: 1.3rem;
+  background: #311b38;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.cmf-entry h2 { color: #ffda9a; font-size: 1.4rem; }
+.cmf-entry p { margin: .5rem 0 0; max-width: 64ch; }
+.cmf-actions { display: grid; gap: .65rem; text-align: center; flex-shrink: 0; }
+@media (max-width: 790px) {
+  .modes { flex-wrap: wrap; }
+  .import-link { width: 100%; padding: .5em; font-size: .92rem; border: 0; border-top: 1px solid var(--line); }
+  .cmf-entry { align-items: start; flex-direction: column; }
+}
+@media print { .cmf-entry { display: none; } }

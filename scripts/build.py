@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -12,6 +13,7 @@ from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -128,6 +130,9 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if tool["id"] == "screencredits":
+            from merged.unreleased.scripts.build import stage_importer
+            stage_importer(root / "merged" / "unreleased" / "web", stage / "unreleased")
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

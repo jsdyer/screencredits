@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test the application
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs merged/unreleased/tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
       - name: Build the static application
@@ -46,6 +46,8 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
+      - name: Verify local CMF imports, saved columns and credit comparisons
+        run: python3 merged/unreleased/tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7
